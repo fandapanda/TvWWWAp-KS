@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1378 426" width="1378" height="426" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<title>Ledová dílna – datový logický model (MySQL)</title>
+<rect width="1378" height="426" rx="16" fill="#FDFBF8"/>
+<text x="30" y="38" font-size="20" font-weight="700" fill="#3B2F2A">Ledová dílna – datový logický model (MySQL)</text>
+<text x="30" y="60" font-size="13" fill="#8A7A70">Tabulky, sloupce, datové typy a cizí klíče podle database/schema.sql.</text>
+<g>
+<rect x="33" y="84" width="262" height="214" rx="10" fill="#000" opacity="0.06"/>
+<rect x="30" y="80" width="262" height="214" rx="10" fill="#FFFFFF" stroke="#D9CCBF" stroke-width="1.5"/>
+<path d="M30 118 V90 Q30 80 40 80 H282 Q292 80 292 90 V118 Z" fill="#F6D6E3"/>
+<line x1="30" y1="118" x2="292" y2="118" stroke="#D9CCBF" stroke-width="1.5"/>
+<text x="44" y="105" font-size="16" font-weight="700" fill="#3B2F2A">users</text>
+<text x="278" y="105" font-size="12" text-anchor="end" fill="#8A7A70">tabulka</text>
+<rect x="44" y="127.0" width="26" height="18" rx="4" fill="#B8860B" opacity="0.14"/>
+<text x="57" y="140.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#B8860B">PK</text>
+<text x="78" y="141.0" font-size="13.5" font-weight="700" fill="#3B2F2A" text-decoration="underline">id</text>
+<text x="278" y="141.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<rect x="31" y="150" width="260" height="28" fill="#FBF7F2"/>
+<text x="78" y="169.0" font-size="13.5" font-weight="400" fill="#3B2F2A">name</text>
+<text x="278" y="169.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">VARCHAR(100)</text>
+<rect x="44" y="183.0" width="26" height="18" rx="4" fill="#7B5EA7" opacity="0.14"/>
+<text x="57" y="196.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7B5EA7">UQ</text>
+<text x="78" y="197.0" font-size="13.5" font-weight="400" fill="#3B2F2A">email</text>
+<text x="278" y="197.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">VARCHAR(190)</text>
+<rect x="31" y="206" width="260" height="28" fill="#FBF7F2"/>
+<text x="78" y="225.0" font-size="13.5" font-weight="400" fill="#3B2F2A">password_hash</text>
+<text x="278" y="225.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">VARCHAR(255)</text>
+<text x="78" y="253.0" font-size="13.5" font-weight="400" fill="#3B2F2A">role</text>
+<text x="278" y="253.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">ENUM</text>
+<rect x="31" y="262" width="260" height="28" fill="#FBF7F2"/>
+<text x="78" y="281.0" font-size="13.5" font-weight="400" fill="#3B2F2A">created_at</text>
+<text x="278" y="281.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">DATETIME</text>
+</g>
+<g>
+<rect x="385" y="84" width="262" height="214" rx="10" fill="#000" opacity="0.06"/>
+<rect x="382" y="80" width="262" height="214" rx="10" fill="#FFFFFF" stroke="#D9CCBF" stroke-width="1.5"/>
+<path d="M382 118 V90 Q382 80 392 80 H634 Q644 80 644 90 V118 Z" fill="#FFE3B8"/>
+<line x1="382" y1="118" x2="644" y2="118" stroke="#D9CCBF" stroke-width="1.5"/>
+<text x="396" y="105" font-size="16" font-weight="700" fill="#3B2F2A">orders</text>
+<text x="630" y="105" font-size="12" text-anchor="end" fill="#8A7A70">tabulka</text>
+<rect x="396" y="127.0" width="26" height="18" rx="4" fill="#B8860B" opacity="0.14"/>
+<text x="409" y="140.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#B8860B">PK</text>
+<text x="430" y="141.0" font-size="13.5" font-weight="700" fill="#3B2F2A" text-decoration="underline">id</text>
+<text x="630" y="141.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<rect x="383" y="150" width="260" height="28" fill="#FBF7F2"/>
+<rect x="396" y="155.0" width="26" height="18" rx="4" fill="#2E7D5B" opacity="0.14"/>
+<text x="409" y="168.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2E7D5B">FK</text>
+<text x="430" y="169.0" font-size="13.5" font-weight="400" fill="#3B2F2A">user_id</text>
+<text x="630" y="169.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<text x="430" y="197.0" font-size="13.5" font-weight="400" fill="#3B2F2A">status</text>
+<text x="630" y="197.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">ENUM</text>
+<rect x="383" y="206" width="260" height="28" fill="#FBF7F2"/>
+<text x="430" y="225.0" font-size="13.5" font-weight="400" fill="#3B2F2A">note</text>
+<text x="630" y="225.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">VARCHAR(500)</text>
+<text x="430" y="253.0" font-size="13.5" font-weight="400" fill="#3B2F2A">total_price</text>
+<text x="630" y="253.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">DECIMAL(10,2)</text>
+<rect x="383" y="262" width="260" height="28" fill="#FBF7F2"/>
+<text x="430" y="281.0" font-size="13.5" font-weight="400" fill="#3B2F2A">created_at</text>
+<text x="630" y="281.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">DATETIME</text>
+</g>
+<g>
+<rect x="737" y="84" width="262" height="186" rx="10" fill="#000" opacity="0.06"/>
+<rect x="734" y="80" width="262" height="186" rx="10" fill="#FFFFFF" stroke="#D9CCBF" stroke-width="1.5"/>
+<path d="M734 118 V90 Q734 80 744 80 H986 Q996 80 996 90 V118 Z" fill="#FFF1C9"/>
+<line x1="734" y1="118" x2="996" y2="118" stroke="#D9CCBF" stroke-width="1.5"/>
+<text x="748" y="105" font-size="16" font-weight="700" fill="#3B2F2A">order_items</text>
+<text x="982" y="105" font-size="12" text-anchor="end" fill="#8A7A70">tabulka</text>
+<rect x="748" y="127.0" width="26" height="18" rx="4" fill="#B8860B" opacity="0.14"/>
+<text x="761" y="140.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#B8860B">PK</text>
+<text x="782" y="141.0" font-size="13.5" font-weight="700" fill="#3B2F2A" text-decoration="underline">id</text>
+<text x="982" y="141.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<rect x="735" y="150" width="260" height="28" fill="#FBF7F2"/>
+<rect x="748" y="155.0" width="26" height="18" rx="4" fill="#2E7D5B" opacity="0.14"/>
+<text x="761" y="168.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2E7D5B">FK</text>
+<text x="782" y="169.0" font-size="13.5" font-weight="400" fill="#3B2F2A">order_id</text>
+<text x="982" y="169.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<rect x="748" y="183.0" width="26" height="18" rx="4" fill="#2E7D5B" opacity="0.14"/>
+<text x="761" y="196.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2E7D5B">FK</text>
+<text x="782" y="197.0" font-size="13.5" font-weight="400" fill="#3B2F2A">product_id</text>
+<text x="982" y="197.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<rect x="735" y="206" width="260" height="28" fill="#FBF7F2"/>
+<text x="782" y="225.0" font-size="13.5" font-weight="400" fill="#3B2F2A">quantity</text>
+<text x="982" y="225.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">SMALLINT</text>
+<text x="782" y="253.0" font-size="13.5" font-weight="400" fill="#3B2F2A">unit_price</text>
+<text x="982" y="253.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">DECIMAL(8,2)</text>
+</g>
+<g>
+<rect x="1089" y="84" width="262" height="270" rx="10" fill="#000" opacity="0.06"/>
+<rect x="1086" y="80" width="262" height="270" rx="10" fill="#FFFFFF" stroke="#D9CCBF" stroke-width="1.5"/>
+<path d="M1086 118 V90 Q1086 80 1096 80 H1338 Q1348 80 1348 90 V118 Z" fill="#D8EFD9"/>
+<line x1="1086" y1="118" x2="1348" y2="118" stroke="#D9CCBF" stroke-width="1.5"/>
+<text x="1100" y="105" font-size="16" font-weight="700" fill="#3B2F2A">products</text>
+<text x="1334" y="105" font-size="12" text-anchor="end" fill="#8A7A70">tabulka</text>
+<rect x="1100" y="127.0" width="26" height="18" rx="4" fill="#B8860B" opacity="0.14"/>
+<text x="1113" y="140.0" font-size="10.5" font-weight="700" text-anchor="middle" fill="#B8860B">PK</text>
+<text x="1134" y="141.0" font-size="13.5" font-weight="700" fill="#3B2F2A" text-decoration="underline">id</text>
+<text x="1334" y="141.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">INT</text>
+<rect x="1087" y="150" width="260" height="28" fill="#FBF7F2"/>
+<text x="1134" y="169.0" font-size="13.5" font-weight="400" fill="#3B2F2A">name</text>
+<text x="1334" y="169.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">VARCHAR(100)</text>
+<text x="1134" y="197.0" font-size="13.5" font-weight="400" fill="#3B2F2A">description</text>
+<text x="1334" y="197.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">TEXT</text>
+<rect x="1087" y="206" width="260" height="28" fill="#FBF7F2"/>
+<text x="1134" y="225.0" font-size="13.5" font-weight="400" fill="#3B2F2A">type</text>
+<text x="1334" y="225.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">ENUM</text>
+<text x="1134" y="253.0" font-size="13.5" font-weight="400" fill="#3B2F2A">price</text>
+<text x="1334" y="253.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">DECIMAL(8,2)</text>
+<rect x="1087" y="262" width="260" height="28" fill="#FBF7F2"/>
+<text x="1134" y="281.0" font-size="13.5" font-weight="400" fill="#3B2F2A">color</text>
+<text x="1334" y="281.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">CHAR(7)</text>
+<text x="1134" y="309.0" font-size="13.5" font-weight="400" fill="#3B2F2A">is_active</text>
+<text x="1334" y="309.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">TINYINT(1)</text>
+<rect x="1087" y="318" width="260" height="28" fill="#FBF7F2"/>
+<text x="1134" y="337.0" font-size="13.5" font-weight="400" fill="#3B2F2A">created_at</text>
+<text x="1334" y="337.0" font-size="12" text-anchor="end" fill="#8A7A70" font-family="Consolas, Menlo, monospace">DATETIME</text>
+</g>
+<path d="M292 136.0 H337.0 V164.0 H382" fill="none" stroke="#6B5B52" stroke-width="2"/>
+<line x1="302" y1="128.0" x2="302" y2="144.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="309" y1="128.0" x2="309" y2="144.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="382" y1="155.0" x2="366" y2="164.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="382" y1="164.0" x2="366" y2="164.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="382" y1="173.0" x2="366" y2="164.0" stroke="#6B5B52" stroke-width="2"/>
+<circle cx="357" cy="164.0" r="5.5" fill="#FFFFFF" stroke="#6B5B52" stroke-width="2"/>
+<path d="M644 136.0 H689.0 V164.0 H734" fill="none" stroke="#6B5B52" stroke-width="2"/>
+<line x1="654" y1="128.0" x2="654" y2="144.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="661" y1="128.0" x2="661" y2="144.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="734" y1="155.0" x2="718" y2="164.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="734" y1="164.0" x2="718" y2="164.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="734" y1="173.0" x2="718" y2="164.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="712" y1="156.0" x2="712" y2="172.0" stroke="#6B5B52" stroke-width="2"/>
+<path d="M996 192.0 H1041.0 V136.0 H1086" fill="none" stroke="#6B5B52" stroke-width="2"/>
+<line x1="996" y1="183.0" x2="1012" y2="192.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="996" y1="192.0" x2="1012" y2="192.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="996" y1="201.0" x2="1012" y2="192.0" stroke="#6B5B52" stroke-width="2"/>
+<circle cx="1021" cy="192.0" r="5.5" fill="#FFFFFF" stroke="#6B5B52" stroke-width="2"/>
+<line x1="1076" y1="128.0" x2="1076" y2="144.0" stroke="#6B5B52" stroke-width="2"/>
+<line x1="1069" y1="128.0" x2="1069" y2="144.0" stroke="#6B5B52" stroke-width="2"/>
+<g font-size="12.5" fill="#3B2F2A">
+<line x1="30" y1="396" x2="74" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="64" y1="388" x2="64" y2="404" stroke="#6B5B52" stroke-width="2"/>
+<line x1="57" y1="388" x2="57" y2="404" stroke="#6B5B52" stroke-width="2"/>
+<text x="86" y="400.5">právě jeden</text>
+<line x1="205.2" y1="396" x2="249.2" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="249.2" y1="387" x2="233.2" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="249.2" y1="396" x2="233.2" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="249.2" y1="405" x2="233.2" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<circle cx="224.2" cy="396" r="5.5" fill="#FFFFFF" stroke="#6B5B52" stroke-width="2"/>
+<text x="261.2" y="400.5">nula nebo více</text>
+<line x1="402.0" y1="396" x2="446.0" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="446.0" y1="387" x2="430.0" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="446.0" y1="396" x2="430.0" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="446.0" y1="405" x2="430.0" y2="396" stroke="#6B5B52" stroke-width="2"/>
+<line x1="424.0" y1="388" x2="424.0" y2="404" stroke="#6B5B52" stroke-width="2"/>
+<text x="458.0" y="400.5">jeden nebo více</text>
+<rect x="670" y="387" width="26" height="18" rx="4" fill="#B8860B" opacity="0.14"/><text x="683" y="400" font-size="10.5" font-weight="700" text-anchor="middle" fill="#B8860B">PK</text><text x="704" y="400.5">primární klíč</text><rect x="850" y="387" width="26" height="18" rx="4" fill="#2E7D5B" opacity="0.14"/><text x="863" y="400" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2E7D5B">FK</text><text x="884" y="400.5">cizí klíč</text><rect x="1030" y="387" width="26" height="18" rx="4" fill="#7B5EA7" opacity="0.14"/><text x="1043" y="400" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7B5EA7">UQ</text><text x="1064" y="400.5">jedinečný</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozNDJmZmQ5OC05NzY0LTQ5MmItYjVlMy0xYTY4NzRhZGE3ZmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG5Y+1bgM/v+isiC728ZuQMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0ZDhjMTI1Ni1mZDY3LTQ5ODAtOTAxNC1hYzFjNGJmODM4ZTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoUyCPnSOLsnOMrtxRAOYhVQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5fTrhSiT2IeAU2E5naLrdAiSl5m/jJsdM5HJRVzuNHmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaC4PR81ryQMkpVl/RW5paooAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAtPgVG/jgrZa4WTLexZj/2NaZBx+RA2QCH11k0p7kohZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTehZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjM0MmZmZDk4LTk3NjQtNDkyYi1iNWUzLTFhNjg3NGFkYTdmYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU1NmFiMTU3LTViZWYtNGE0Ny1iNDU5LTIxM2NmMTBiZjdjNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDl9OuFKJPYh4BTYTmdout0CJKXmb+Mmx0zkclFXO40eaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggsJCEcwrZ/RofQZum0N64lXR0H6o45SQLEPtAJWOLS1yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg/RjdMxZu68i26D+evyDGgpeZPR2FJnqRHRBMmJ+gSTt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAsE8YYmOIV4d1SHaLHHHhcePbM1Zu3B2UbidBXSBFk9dhTCo4o7n2tgWo6nxtn8eBtBhM4f0LDGIeZ0EFmhLN8=</c2pa:manifest></metadata></svg>

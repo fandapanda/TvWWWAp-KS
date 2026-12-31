@@ -19,3 +19,8 @@ h1 {
     object-fit: contain;
     padding-top: 1rem;
 }
+
+/* formuláře pro přihlášení a registraci */
+.formular {
+    max-width: 400px;
+}

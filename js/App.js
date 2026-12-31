@@ -1,4 +1,5 @@
 import { Cart } from './Cart.js';
+import { Auth } from './Auth.js';
 
 // Hlavní třída aplikace - přepíná obrazovky podle adresy za #
 export class App {
@@ -6,6 +7,7 @@ export class App {
     constructor(db) {
         this.db = db;
         this.cart = new Cart();
+        this.auth = new Auth(db);
         this.filtr = 'vse';
         this.obsah = document.getElementById('obsah');
     }
@@ -16,14 +18,45 @@ export class App {
         this.updateMenu();
     }
 
-    // v menu ukáže počet kusů v košíku
+    // v menu ukáže počet kusů v košíku a odkazy podle role uživatele
     updateMenu() {
         document.getElementById('odkaz-kosik').textContent = 'Košík (' + this.cart.getCount() + ')';
+
+        const uzivatel = this.auth.current();
+        const odkaz = document.getElementById('odkaz-prihlaseni');
+        if (uzivatel) {
+            odkaz.textContent = 'Odhlásit (' + uzivatel.name + ')';
+            odkaz.href = '#/odhlaseni';
+        } else {
+            odkaz.textContent = 'Přihlásit';
+            odkaz.href = '#/prihlaseni';
+        }
+
+        document.getElementById('menu-objednavky').hidden = !(uzivatel && uzivatel.role == 'customer');
+        document.getElementById('menu-admin').hidden = !(uzivatel && uzivatel.role == 'admin');
     }
 
     // podle adresy vybere, která obrazovka se má zobrazit
     route() {
         const adresa = location.hash;
+        const uzivatel = this.auth.current();
+
+        if (adresa == '#/odhlaseni') {
+            this.auth.logout();
+            this.updateMenu();
+            location.hash = '#/';
+            return;
+        }
+
+        // na tyhle obrazovky smí jen přihlášený uživatel se správnou rolí
+        if (adresa == '#/objednavky' && !(uzivatel && uzivatel.role == 'customer')) {
+            location.hash = '#/prihlaseni';
+            return;
+        }
+        if (adresa == '#/admin' && !(uzivatel && uzivatel.role == 'admin')) {
+            location.hash = '#/prihlaseni';
+            return;
+        }
 
         if (adresa == '#/kosik') {
             this.showCart();
@@ -151,15 +184,76 @@ export class App {
         }
     }
 
-    // ostatní obrazovky jsou zatím prázdné, doplním je postupně
-
+    // přihlašovací formulář
     showLogin() {
-        this.obsah.innerHTML = '<h1>Přihlášení</h1><p>Tady bude přihlašovací formulář.</p>';
+        this.obsah.innerHTML = `
+            <h1>Přihlášení</h1>
+            <form id="formular" class="formular">
+                <div class="mb-3">
+                    <label class="form-label" for="email">E-mail</label>
+                    <input class="form-control" type="email" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="heslo">Heslo</label>
+                    <input class="form-control" type="password" id="heslo" required>
+                </div>
+                <p class="text-danger" id="chyba"></p>
+                <button class="btn btn-dark" type="submit">Přihlásit</button>
+                <a class="ms-2" href="#/registrace">Nemám účet</a>
+            </form>`;
+
+        document.getElementById('formular').addEventListener('submit', (udalost) => {
+            udalost.preventDefault();
+            const email = document.getElementById('email').value;
+            const heslo = document.getElementById('heslo').value;
+
+            if (this.auth.login(email, heslo)) {
+                this.updateMenu();
+                location.hash = '#/';
+            } else {
+                document.getElementById('chyba').textContent = 'Špatný e-mail nebo heslo.';
+            }
+        });
     }
 
+    // registrační formulář
     showRegister() {
-        this.obsah.innerHTML = '<h1>Registrace</h1><p>Tady bude registrační formulář.</p>';
+        this.obsah.innerHTML = `
+            <h1>Registrace</h1>
+            <form id="formular" class="formular">
+                <div class="mb-3">
+                    <label class="form-label" for="jmeno">Jméno</label>
+                    <input class="form-control" type="text" id="jmeno" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="email">E-mail</label>
+                    <input class="form-control" type="email" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="heslo">Heslo</label>
+                    <input class="form-control" type="password" id="heslo" minlength="6" required>
+                </div>
+                <p class="text-danger" id="chyba"></p>
+                <button class="btn btn-dark" type="submit">Zaregistrovat</button>
+                <a class="ms-2" href="#/prihlaseni">Už mám účet</a>
+            </form>`;
+
+        document.getElementById('formular').addEventListener('submit', (udalost) => {
+            udalost.preventDefault();
+            const jmeno = document.getElementById('jmeno').value;
+            const email = document.getElementById('email').value;
+            const heslo = document.getElementById('heslo').value;
+
+            if (this.auth.register(jmeno, email, heslo)) {
+                this.updateMenu();
+                location.hash = '#/';
+            } else {
+                document.getElementById('chyba').textContent = 'Tento e-mail už někdo používá.';
+            }
+        });
     }
+
+    // ostatní obrazovky jsou zatím prázdné, doplním je postupně
 
     showMyOrders() {
         this.obsah.innerHTML = '<h1>Moje objednávky</h1><p>Tady bude seznam objednávek.</p>';

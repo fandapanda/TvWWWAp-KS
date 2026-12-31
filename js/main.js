@@ -1,5 +1,9 @@
 import { App } from './App.js';
+import { Database } from './Database.js';
 
-// spuštění aplikace
-const app = new App();
+// nejdřív se připraví data, potom se spustí aplikace
+const db = new Database();
+await db.load();
+
+const app = new App(db);
 app.start();

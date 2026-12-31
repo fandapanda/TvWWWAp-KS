@@ -7,7 +7,7 @@ Autor: František Policar
 
 Ledová dílna je jednoduchý e-shop malé výrobny zmrzliny. Zákazník si v katalogu vybere zmrzliny, vloží je do košíku a odešle objednávku, kterou si pak vyzvedne v provozovně. Administrátor (majitel výrobny) spravuje nabídku výrobků a vyřizuje objednávky.
 
-Aplikace je napsaná s dominancí na straně klienta. Je to jedna HTML stránka, kterou ovládá JavaScript. Server jen ukládá a vrací data z databáze.
+Aplikace je napsaná s dominancí na straně klienta. Je to jedna HTML stránka, kterou ovládá JavaScript. Celá běží v prohlížeči. Data se ukládají ve formátu JSON přímo v prohlížeči (`localStorage`), žádná databáze na serveru není.
 
 Aplikace neřeší platby, dopravu, sklad ani posílání e-mailů.
 
@@ -44,9 +44,9 @@ V aplikaci jsou tři role:
 
 - **Návštěvník** – nepřihlášený uživatel. Může prohlížet katalog, plnit košík, zaregistrovat se a přihlásit.
 - **Zákazník** – registrovaný a přihlášený uživatel. Navíc může odeslat objednávku a vidí své objednávky.
-- **Administrátor** – majitel výrobny, jeho účet je založený předem v databázi. Může spravovat výrobky a vyřizovat všechny objednávky.
+- **Administrátor** – majitel výrobny, jeho účet je v aplikaci založený předem. Může spravovat výrobky a vyřizovat všechny objednávky.
 
-Oprávnění kontroluje server. Aplikace v prohlížeči jen skrývá odkazy a tlačítka, na které uživatel nemá právo.
+Aplikace podle role skrývá odkazy a tlačítka, na které uživatel nemá právo, a nepustí ho na obrazovky, které mu nepatří.
 
 ## 5. Uživatelské rozhraní
 

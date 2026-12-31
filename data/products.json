@@ -1,0 +1,11 @@
+[
+    { "id": 1, "name": "Pistácie", "description": "Krémová zmrzlina z pražených pistácií.", "type": "ice_cream", "price": 89, "color": "#93C572", "is_active": true },
+    { "id": 2, "name": "Čokoláda", "description": "Hořká čokoláda 70 %.", "type": "ice_cream", "price": 89, "color": "#6B4226", "is_active": true },
+    { "id": 3, "name": "Vanilka", "description": "Klasika s pravou vanilkou.", "type": "ice_cream", "price": 79, "color": "#F3E5AB", "is_active": true },
+    { "id": 4, "name": "Slaný karamel", "description": "Karamel se špetkou mořské soli.", "type": "ice_cream", "price": 89, "color": "#C68E17", "is_active": true },
+    { "id": 5, "name": "Mango", "description": "Sorbet ze zralého manga.", "type": "sorbet", "price": 79, "color": "#FFB347", "is_active": true },
+    { "id": 6, "name": "Malina", "description": "Osvěžující malinový sorbet.", "type": "sorbet", "price": 79, "color": "#E30B5C", "is_active": true },
+    { "id": 7, "name": "Citron", "description": "Kyselý citronový sorbet.", "type": "sorbet", "price": 75, "color": "#FFF44F", "is_active": true },
+    { "id": 8, "name": "Dort Lesní plody", "description": "Zmrzlinový dort pro 8 osob.", "type": "cake", "price": 590, "color": "#C2185B", "is_active": true },
+    { "id": 9, "name": "Dort Čokoládový", "description": "Zmrzlinový dort pro 8 osob.", "type": "cake", "price": 620, "color": "#6B4226", "is_active": true }
+]

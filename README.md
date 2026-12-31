@@ -10,7 +10,7 @@
 
 **Ledová dílna** je jednoduchý e-shop malé výrobny zmrzliny. Zákazník si v katalogu vybere zmrzliny, sorbety nebo dorty, vloží je do košíku a objedná si je k vyzvednutí. Administrátor spravuje nabídku a vyřizuje objednávky.
 
-Aplikace je navržená **s dominancí na straně klienta**: jedna HTML stránka, kterou celou ovládá JavaScript (třídy, SVG obrázky, košík v `localStorage`). Server v PHP jen ukládá a vrací data z databáze MySQL.
+Aplikace je navržená **s dominancí na straně klienta**: jedna HTML stránka, kterou celou ovládá JavaScript (třídy, SVG obrázky, košík v `localStorage`). Data se ukládají jako JSON v prohlížeči, aplikace nepotřebuje databázi ani PHP.
 
 ## Datový model
 
@@ -29,22 +29,18 @@ Celé zadání je v souboru [docs/zadani.md](docs/zadani.md).
 ## Technologie
 
 - **Klient:** HTML5, CSS3, Bootstrap 5, JavaScript (ES moduly a třídy), SVG, `localStorage`
-- **Server:** PHP 8.5 (třídy, PDO), jednoduché JSON API
-- **Databáze:** MySQL / MariaDB
+- **Data:** soubor JSON s výrobky, `localStorage`
 - **Verzování:** GitHub
 
 ## Struktura repozitáře
 
 ```text
 TvWWWAp-KS/
-├── README.md
-├── database/
-│   └── schema.sql                   # SQL skript pro vytvoření tabulek
-└── docs/
-    ├── zadani.md                    # zadání zápočtové práce
-    ├── 01-funkcni-specifikace.md    # úkol 1
-    ├── 02-technicka-specifikace.md  # úkol 2
-    └── img/                         # obrázky do dokumentace
+├── index.html      # jediná stránka aplikace
+├── css/            # styly
+├── js/             # JavaScriptové třídy
+├── data/           # JSON s výchozími výrobky
+└── docs/           # zadání a specifikace
 ```
 
 ## Autor

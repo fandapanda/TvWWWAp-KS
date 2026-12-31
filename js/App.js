@@ -1,7 +1,8 @@
 // Hlavní třída aplikace - přepíná obrazovky podle adresy za #
 export class App {
 
-    constructor() {
+    constructor(db) {
+        this.db = db;
         this.obsah = document.getElementById('obsah');
     }
 

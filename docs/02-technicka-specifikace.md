@@ -70,7 +70,7 @@ docs/           specifikace
 - **Auth** – registrace a přihlášení uživatelů. Pamatuje si, kdo je přihlášený.
   Funkce: `register(name, email, password)`, `login(email, password)`, `logout()`, `current()`.
 - **Cart** – košík uložený v `localStorage`.
-  Funkce: `add(product)`, `setQuantity(id, quantity)`, `remove(id)`, `getItems()`, `getTotal()`, `clear()`.
+  Funkce: `add(product)`, `setQuantity(id, quantity)`, `remove(id)`, `getItems()`, `getTotal()`, `getCount()`, `clear()`.
 
 ## 4. Použité technologie
 

@@ -1,8 +1,11 @@
+import { Cart } from './Cart.js';
+
 // Hlavní třída aplikace - přepíná obrazovky podle adresy za #
 export class App {
 
     constructor(db) {
         this.db = db;
+        this.cart = new Cart();
         this.filtr = 'vse';
         this.obsah = document.getElementById('obsah');
     }
@@ -10,6 +13,12 @@ export class App {
     start() {
         window.addEventListener('hashchange', () => this.route());
         this.route();
+        this.updateMenu();
+    }
+
+    // v menu ukáže počet kusů v košíku
+    updateMenu() {
+        document.getElementById('odkaz-kosik').textContent = 'Košík (' + this.cart.getCount() + ')';
     }
 
     // podle adresy vybere, která obrazovka se má zobrazit
@@ -62,7 +71,8 @@ export class App {
                             <h2 class="card-title h5">${v.name}</h2>
                             <p class="text-muted mb-1">${nazvyDruhu[v.type]}</p>
                             <p class="card-text small">${v.description}</p>
-                            <p class="fw-bold mb-0">${v.price} Kč</p>
+                            <p class="fw-bold">${v.price} Kč</p>
+                            <button class="btn btn-dark btn-sm" data-do-kosiku="${v.id}">Do košíku</button>
                         </div>
                     </div>
                 </div>`;
@@ -81,13 +91,67 @@ export class App {
                 this.showCatalog();
             });
         }
+
+        // tlačítka Do košíku
+        for (const tlacitko of this.obsah.querySelectorAll('[data-do-kosiku]')) {
+            tlacitko.addEventListener('click', () => {
+                const vyrobek = vyrobky.find(v => v.id == tlacitko.dataset.doKosiku);
+                this.cart.add(vyrobek);
+                this.updateMenu();
+            });
+        }
+    }
+
+    // košík - seznam položek, změna počtu kusů a celková cena
+    showCart() {
+        const polozky = this.cart.getItems();
+
+        if (polozky.length == 0) {
+            this.obsah.innerHTML = '<h1>Košík</h1><p>Košík je prázdný.</p>';
+            return;
+        }
+
+        let html = '<h1>Košík</h1><table class="table align-middle">';
+        for (const p of polozky) {
+            html += `
+                <tr>
+                    <td>${p.name}</td>
+                    <td>${p.price} Kč</td>
+                    <td>
+                        <button class="btn btn-outline-dark btn-sm" data-minus="${p.id}">-</button>
+                        <span class="mx-2">${p.quantity}</span>
+                        <button class="btn btn-outline-dark btn-sm" data-plus="${p.id}">+</button>
+                    </td>
+                    <td>${p.price * p.quantity} Kč</td>
+                    <td><button class="btn btn-outline-danger btn-sm" data-odebrat="${p.id}">Odebrat</button></td>
+                </tr>`;
+        }
+        html += '</table>';
+        html += `<p class="fs-5 text-end">Celkem: <strong>${this.cart.getTotal()} Kč</strong></p>`;
+
+        this.obsah.innerHTML = html;
+
+        // po každé změně se košík vykreslí znovu
+        for (const p of polozky) {
+            this.obsah.querySelector(`[data-minus="${p.id}"]`).addEventListener('click', () => {
+                this.cart.setQuantity(p.id, p.quantity - 1);
+                this.updateMenu();
+                this.showCart();
+            });
+            this.obsah.querySelector(`[data-plus="${p.id}"]`).addEventListener('click', () => {
+                this.cart.setQuantity(p.id, p.quantity + 1);
+                this.updateMenu();
+                this.showCart();
+            });
+            this.obsah.querySelector(`[data-odebrat="${p.id}"]`).addEventListener('click', () => {
+                this.cart.remove(p.id);
+                this.updateMenu();
+                this.showCart();
+            });
+        }
     }
 
     // ostatní obrazovky jsou zatím prázdné, doplním je postupně
-
-    showCart() {
-        this.obsah.innerHTML = '<h1>Košík</h1><p>Tady bude košík.</p>';
-    }
 
     showLogin() {
         this.obsah.innerHTML = '<h1>Přihlášení</h1><p>Tady bude přihlašovací formulář.</p>';

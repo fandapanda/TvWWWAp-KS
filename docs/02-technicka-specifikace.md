@@ -21,7 +21,7 @@ Data jsou uložená ve formátu JSON v prohlížeči (`localStorage`). Jsou rozd
   - `description` – popis
   - `type` – druh: `ice_cream`, `sorbet` nebo `cake`
   - `price` – cena
-  - `color` – barva příchuti pro SVG obrázek (např. `#93C572`)
+  - `image` – cesta k obrázku výrobku (např. `img/pistacie.png`)
   - `is_active` – `true` = v nabídce, `false` = stažený z nabídky
 - **orders** – objednávky
   - `id` – jedinečné číslo záznamu
@@ -48,7 +48,7 @@ Celá aplikace běží v prohlížeči, na serveru jsou jen statické soubory. S
 
 - třída `App` vykresluje obrazovky a obsluhuje tlačítka a formuláře,
 - třída `Database` čte a ukládá data do `localStorage`,
-- ostatní třídy řeší jednu konkrétní věc (přihlášení, košík, obrázky).
+- ostatní třídy řeší jednu konkrétní věc (přihlášení, košík).
 
 Struktura souborů:
 
@@ -57,6 +57,7 @@ index.html      jediná HTML stránka
 css/            styly
 js/             JavaScriptové třídy
 data/           soubor JSON s výchozími výrobky
+img/            obrázky výrobků
 docs/           specifikace
 ```
 
@@ -70,22 +71,19 @@ docs/           specifikace
   Funkce: `register(name, email, password)`, `login(email, password)`, `logout()`, `current()`.
 - **Cart** – košík uložený v `localStorage`.
   Funkce: `add(product)`, `setQuantity(id, quantity)`, `remove(id)`, `getItems()`, `getTotal()`, `clear()`.
-- **IceCreamSvg** – nakreslí SVG obrázek výrobku podle jeho druhu a barvy.
-  Funkce: `render(type, color)`.
 
 ## 4. Použité technologie
 
 - **HTML5** – struktura stránky a formuláře s validací (`required`, `type="email"`).
 - **CSS a Bootstrap 5** – vzhled a přizpůsobení mobilu.
 - **JavaScript** – objektově psaná logika aplikace (třídy, ES moduly).
-- **SVG** – obrázky výrobků kreslené JavaScriptem.
 - **JSON** – formát, ve kterém jsou uložená všechna data.
 - **localStorage** – úložiště dat v prohlížeči.
 - **Git a GitHub** – verzování.
 
 ## 5. Funkčnosti jednotlivých částí aplikace
 
-- **Katalog** – zobrazí výrobky z tabulky `products`, které jsou v nabídce. Jde je filtrovat podle druhu. U každého výrobku se nakreslí SVG obrázek.
+- **Katalog** – zobrazí výrobky z tabulky `products`, které jsou v nabídce. Jde je filtrovat podle druhu. U každého výrobku se zobrazí jeho obrázek.
 - **Košík** – tlačítko „Objednat“ uloží novou objednávku do tabulky `orders` a košík vyprázdní.
 - **Přihlášení a registrace** – registrace uloží nového uživatele do tabulky `users`. Přihlášení porovná e-mail a heslo s uloženými uživateli.
 - **Moje objednávky** – zobrazí objednávky přihlášeného zákazníka.

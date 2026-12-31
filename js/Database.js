@@ -3,9 +3,12 @@ export class Database {
 
     // při prvním spuštění připraví tabulky
     async load() {
-        if (localStorage.getItem('ld_products') != null) {
+        // když se změní výchozí data, stačí zvýšit číslo verze a tabulky se založí znovu
+        const verze = '2';
+        if (localStorage.getItem('ld_verze') == verze) {
             return;
         }
+        localStorage.setItem('ld_verze', verze);
 
         // výrobky se poprvé načtou ze souboru
         const odpoved = await fetch('data/products.json');

@@ -16,7 +16,7 @@ Aplikace neřeší platby, dopravu, sklad ani posílání e-mailů.
 Aplikace pracuje se čtyřmi entitami:
 
 - **Uživatel** – zákazník nebo administrátor. Má jméno, e-mail, heslo a roli.
-- **Výrobek** – zmrzlina, kterou výrobna prodává. Má název, popis, druh (zmrzlina, sorbet nebo dort), cenu, barvu příchuti a údaj, jestli je v nabídce.
+- **Výrobek** – zmrzlina, kterou výrobna prodává. Má název, popis, druh (zmrzlina, sorbet nebo dort), cenu, obrázek a údaj, jestli je v nabídce.
 - **Objednávka** – nákup jednoho zákazníka. Má stav (nová nebo vyřízená), poznámku, celkovou cenu a datum vytvoření.
 - **Položka objednávky** – jeden výrobek v objednávce. Má počet kusů a cenu za kus.
 
@@ -60,4 +60,4 @@ Aplikace má tyto obrazovky:
 - **Moje objednávky** – seznam objednávek zákazníka s datem, položkami, cenou a stavem.
 - **Administrace** – seznam všech objednávek s tlačítkem „Vyřízeno“ a seznam výrobků s formulářem pro přidání a úpravu výrobku.
 
-Výrobky nemají fotky. Obrázek se kreslí v SVG podle druhu výrobku a barvy příchuti (kelímek s kopečkem zmrzliny nebo dort).
+Každý výrobek má svůj obrázek, který se zobrazuje na kartě v katalogu.

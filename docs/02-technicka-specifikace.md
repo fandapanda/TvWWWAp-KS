@@ -64,7 +64,7 @@ docs/           specifikace
 ## 3. Popis tříd
 
 - **App** – hlavní třída aplikace. Podle adresy za `#` přepíná obrazovky, vykresluje je a obsluhuje tlačítka a formuláře.
-  Funkce: `start()`, `route()`, `showCatalog()`, `showCart()`, `showLogin()`, `showRegister()`, `showMyOrders()`, `showAdmin()`.
+  Funkce: `start()`, `route()`, `updateMenu()`, `showCatalog()`, `showCart()`, `sendOrder()`, `showLogin()`, `showRegister()`, `showMyOrders()`, `showAdmin()`.
 - **Database** – ukládá a čte tabulky (JSON) z `localStorage`. Při prvním spuštění načte výrobky ze souboru a založí účet administrátora.
   Funkce: `load()`, `getAll(tabulka)`, `save(tabulka, zaznamy)`, `add(tabulka, zaznam)`, `update(tabulka, zaznam)`.
 - **Auth** – registrace a přihlášení uživatelů. Pamatuje si, kdo je přihlášený.

@@ -162,7 +162,24 @@ export class App {
         html += '</table>';
         html += `<p class="fs-5 text-end">Celkem: <strong>${this.cart.getTotal()} Kč</strong></p>`;
 
+        // objednat může jen přihlášený zákazník
+        const uzivatel = this.auth.current();
+        if (uzivatel == null) {
+            html += '<p class="text-end">Pro odeslání objednávky se <a href="#/prihlaseni">přihlaste</a>.</p>';
+        } else if (uzivatel.role == 'customer') {
+            html += `
+                <div class="mb-3">
+                    <label class="form-label" for="poznamka">Poznámka k objednávce</label>
+                    <input class="form-control" type="text" id="poznamka" maxlength="200">
+                </div>
+                <p class="text-end"><button class="btn btn-dark" id="objednat">Objednat</button></p>`;
+        }
+
         this.obsah.innerHTML = html;
+
+        if (uzivatel && uzivatel.role == 'customer') {
+            document.getElementById('objednat').addEventListener('click', () => this.sendOrder());
+        }
 
         // po každé změně se košík vykreslí znovu
         for (const p of polozky) {
@@ -182,6 +199,30 @@ export class App {
                 this.showCart();
             });
         }
+    }
+
+    // z košíku udělá objednávku a uloží ji
+    sendOrder() {
+        const polozky = [];
+        for (const p of this.cart.getItems()) {
+            polozky.push({ product_id: p.id, name: p.name, quantity: p.quantity, unit_price: p.price });
+        }
+
+        const objednavka = this.db.add('orders', {
+            user_id: this.auth.current().id,
+            status: 'new',
+            note: document.getElementById('poznamka').value,
+            total_price: this.cart.getTotal(),
+            created_at: new Date().toISOString(),
+            items: polozky
+        });
+
+        this.cart.clear();
+        this.updateMenu();
+        this.obsah.innerHTML = `
+            <h1>Děkujeme za objednávku</h1>
+            <p>Objednávka č. ${objednavka.id} byla odeslána. Vyzvednout si ji můžete v provozovně.</p>
+            <p><a href="#/objednavky">Moje objednávky</a></p>`;
     }
 
     // přihlašovací formulář

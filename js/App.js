@@ -350,8 +350,55 @@ export class App {
         return '<span class="badge text-bg-warning">Nová</span>';
     }
 
-    // administrace je zatím prázdná, doplním ji příště
+    // administrace - všechny objednávky (správa výrobků přijde příště)
     showAdmin() {
-        this.obsah.innerHTML = '<h1>Administrace</h1><p>Tady bude správa výrobků a objednávek.</p>';
+        const objednavky = this.db.getAll('orders');
+        const uzivatele = this.db.getAll('users');
+        objednavky.reverse();
+
+        let html = `
+            <h1>Administrace</h1>
+            <h2 class="h4">Objednávky</h2>
+            <div class="table-responsive">
+            <table class="table align-middle">
+                <tr><th>Číslo</th><th>Zákazník</th><th>Datum</th><th>Položky</th><th>Poznámka</th><th>Cena</th><th>Stav</th><th></th></tr>`;
+        for (const o of objednavky) {
+            const zakaznik = uzivatele.find(u => u.id == o.user_id);
+
+            // tlačítko je jen u nových objednávek
+            let tlacitko = '';
+            if (o.status == 'new') {
+                tlacitko = `<button class="btn btn-dark btn-sm" data-vyrizeno="${o.id}">Vyřízeno</button>`;
+            }
+
+            html += `
+                <tr>
+                    <td>${o.id}</td>
+                    <td>${zakaznik.name}</td>
+                    <td>${this.formatDate(o.created_at)}</td>
+                    <td>${this.itemsText(o)}</td>
+                    <td>${o.note}</td>
+                    <td>${o.total_price} Kč</td>
+                    <td>${this.statusText(o.status)}</td>
+                    <td>${tlacitko}</td>
+                </tr>`;
+        }
+        html += '</table></div>';
+
+        if (objednavky.length == 0) {
+            html += '<p>Zatím nepřišla žádná objednávka.</p>';
+        }
+
+        this.obsah.innerHTML = html;
+
+        // označení objednávky jako vyřízené
+        for (const tlacitko of this.obsah.querySelectorAll('[data-vyrizeno]')) {
+            tlacitko.addEventListener('click', () => {
+                const objednavka = objednavky.find(o => o.id == tlacitko.dataset.vyrizeno);
+                objednavka.status = 'done';
+                this.db.update('orders', objednavka);
+                this.showAdmin();
+            });
+        }
     }
 }

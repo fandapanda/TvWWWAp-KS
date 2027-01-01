@@ -294,12 +294,63 @@ export class App {
         });
     }
 
-    // ostatní obrazovky jsou zatím prázdné, doplním je postupně
-
+    // objednávky přihlášeného zákazníka
     showMyOrders() {
-        this.obsah.innerHTML = '<h1>Moje objednávky</h1><p>Tady bude seznam objednávek.</p>';
+        const uzivatel = this.auth.current();
+        const objednavky = this.db.getAll('orders').filter(o => o.user_id == uzivatel.id);
+
+        if (objednavky.length == 0) {
+            this.obsah.innerHTML = '<h1>Moje objednávky</h1><p>Zatím nemáte žádnou objednávku.</p>';
+            return;
+        }
+
+        // nejnovější objednávky budou nahoře
+        objednavky.reverse();
+
+        let html = `
+            <h1>Moje objednávky</h1>
+            <div class="table-responsive">
+            <table class="table align-middle">
+                <tr><th>Číslo</th><th>Datum</th><th>Položky</th><th>Poznámka</th><th>Cena</th><th>Stav</th></tr>`;
+        for (const o of objednavky) {
+            html += `
+                <tr>
+                    <td>${o.id}</td>
+                    <td>${this.formatDate(o.created_at)}</td>
+                    <td>${this.itemsText(o)}</td>
+                    <td>${o.note}</td>
+                    <td>${o.total_price} Kč</td>
+                    <td>${this.statusText(o.status)}</td>
+                </tr>`;
+        }
+        html += '</table></div>';
+
+        this.obsah.innerHTML = html;
     }
 
+    // pomocné metody pro výpis objednávek
+
+    formatDate(datum) {
+        return new Date(datum).toLocaleDateString('cs-CZ');
+    }
+
+    // např. "2x Pistácie, 1x Mango"
+    itemsText(objednavka) {
+        const casti = [];
+        for (const p of objednavka.items) {
+            casti.push(p.quantity + 'x ' + p.name);
+        }
+        return casti.join(', ');
+    }
+
+    statusText(stav) {
+        if (stav == 'done') {
+            return '<span class="badge text-bg-success">Vyřízená</span>';
+        }
+        return '<span class="badge text-bg-warning">Nová</span>';
+    }
+
+    // administrace je zatím prázdná, doplním ji příště
     showAdmin() {
         this.obsah.innerHTML = '<h1>Administrace</h1><p>Tady bude správa výrobků a objednávek.</p>';
     }

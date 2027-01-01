@@ -24,7 +24,13 @@ Celé zadání je v souboru [docs/zadani.md](docs/zadani.md).
 
 1. [Funkční specifikace](docs/01-funkcni-specifikace.md)
 2. [Technická specifikace](docs/02-technicka-specifikace.md)
-3. Webová aplikace (zatím není hotová)
+3. Webová aplikace – soubor [index.html](index.html) a složky `js/`, `css/`, `data/` a `img/`
+
+## Spuštění
+
+Aplikace používá JavaScriptové moduly, takže musí běžet přes webový server (nestačí otevřít soubor `index.html` z disku). Stačí složku nahrát na libovolný webhosting nebo do `htdocs` v XAMPPu a otevřít ji v prohlížeči.
+
+Účet administrátora je založený předem: e-mail `admin@ledovadilna.cz`, heslo `admin123`. Zákazník si účet vytvoří registrací.
 
 ## Technologie
 

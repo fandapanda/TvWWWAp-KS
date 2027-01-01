@@ -9,6 +9,7 @@ export class App {
         this.cart = new Cart();
         this.auth = new Auth(db);
         this.filtr = 'vse';
+        this.nazvyDruhu = { ice_cream: 'zmrzlina', sorbet: 'sorbet', cake: 'dort' };
         this.obsah = document.getElementById('obsah');
     }
 
@@ -75,7 +76,6 @@ export class App {
 
     // katalog - karty výrobků, které jsou v nabídce
     showCatalog() {
-        const nazvyDruhu = { ice_cream: 'zmrzlina', sorbet: 'sorbet', cake: 'dort' };
         const vyrobky = this.db.getAll('products');
 
         // tlačítka pro filtrování podle druhu
@@ -102,7 +102,7 @@ export class App {
                         <img src="${v.image}" alt="${v.name}" class="card-img-top obrazek">
                         <div class="card-body">
                             <h2 class="card-title h5">${v.name}</h2>
-                            <p class="text-muted mb-1">${nazvyDruhu[v.type]}</p>
+                            <p class="text-muted mb-1">${this.nazvyDruhu[v.type]}</p>
                             <p class="card-text small">${v.description}</p>
                             <p class="fw-bold">${v.price} Kč</p>
                             <button class="btn btn-dark btn-sm" data-do-kosiku="${v.id}">Do košíku</button>
@@ -350,7 +350,7 @@ export class App {
         return '<span class="badge text-bg-warning">Nová</span>';
     }
 
-    // administrace - všechny objednávky (správa výrobků přijde příště)
+    // administrace - všechny objednávky a pod nimi správa výrobků
     showAdmin() {
         const objednavky = this.db.getAll('orders');
         const uzivatele = this.db.getAll('users');
@@ -389,7 +389,10 @@ export class App {
             html += '<p>Zatím nepřišla žádná objednávka.</p>';
         }
 
+        html += '<h2 class="h4 mt-4">Výrobky</h2><div id="admin-vyrobky"></div>';
+
         this.obsah.innerHTML = html;
+        this.showAdminProducts(null);
 
         // označení objednávky jako vyřízené
         for (const tlacitko of this.obsah.querySelectorAll('[data-vyrizeno]')) {
@@ -400,5 +403,109 @@ export class App {
                 this.showAdmin();
             });
         }
+    }
+
+    // tabulka výrobků a formulář - když je vyplněný parametr, výrobek se upravuje, jinak se přidává nový
+    showAdminProducts(upravovany) {
+        const vyrobky = this.db.getAll('products');
+
+        let html = `
+            <div class="table-responsive">
+            <table class="table align-middle">
+                <tr><th>Název</th><th>Druh</th><th>Cena</th><th>V nabídce</th><th></th></tr>`;
+        for (const v of vyrobky) {
+            html += `
+                <tr>
+                    <td>${v.name}</td>
+                    <td>${this.nazvyDruhu[v.type]}</td>
+                    <td>${v.price} Kč</td>
+                    <td>${v.is_active ? 'ano' : 'ne'}</td>
+                    <td><button class="btn btn-outline-dark btn-sm" data-upravit="${v.id}">Upravit</button></td>
+                </tr>`;
+        }
+        html += '</table></div>';
+
+        // obrázek se vybírá z těch, které už jsou ve složce img
+        let obrazky = '';
+        for (const v of vyrobky) {
+            if (!obrazky.includes(v.image)) {
+                obrazky += `<option>${v.image}</option>`;
+            }
+        }
+
+        html += `
+            <h3 class="h5">${upravovany ? 'Úprava výrobku' : 'Nový výrobek'}</h3>
+            <form id="formular-vyrobek" class="formular">
+                <div class="mb-2">
+                    <label class="form-label" for="v-nazev">Název</label>
+                    <input class="form-control" type="text" id="v-nazev" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" for="v-popis">Popis</label>
+                    <input class="form-control" type="text" id="v-popis" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" for="v-druh">Druh</label>
+                    <select class="form-select" id="v-druh">
+                        <option value="ice_cream">zmrzlina</option>
+                        <option value="sorbet">sorbet</option>
+                        <option value="cake">dort</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" for="v-cena">Cena (Kč)</label>
+                    <input class="form-control" type="number" id="v-cena" min="1" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label" for="v-obrazek">Obrázek</label>
+                    <select class="form-select" id="v-obrazek">${obrazky}</select>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="v-aktivni" checked>
+                    <label class="form-check-label" for="v-aktivni">V nabídce</label>
+                </div>
+                <button class="btn btn-dark" type="submit">Uložit</button>
+                <button class="btn btn-link" type="button" id="v-zrusit">Zrušit</button>
+            </form>`;
+
+        document.getElementById('admin-vyrobky').innerHTML = html;
+
+        // při úpravě se formulář předvyplní
+        if (upravovany) {
+            document.getElementById('v-nazev').value = upravovany.name;
+            document.getElementById('v-popis').value = upravovany.description;
+            document.getElementById('v-druh').value = upravovany.type;
+            document.getElementById('v-cena').value = upravovany.price;
+            document.getElementById('v-obrazek').value = upravovany.image;
+            document.getElementById('v-aktivni').checked = upravovany.is_active;
+        }
+
+        for (const tlacitko of this.obsah.querySelectorAll('[data-upravit]')) {
+            tlacitko.addEventListener('click', () => {
+                this.showAdminProducts(vyrobky.find(v => v.id == tlacitko.dataset.upravit));
+            });
+        }
+
+        document.getElementById('v-zrusit').addEventListener('click', () => this.showAdminProducts(null));
+
+        document.getElementById('formular-vyrobek').addEventListener('submit', (udalost) => {
+            udalost.preventDefault();
+            const vyrobek = {
+                name: document.getElementById('v-nazev').value,
+                description: document.getElementById('v-popis').value,
+                type: document.getElementById('v-druh').value,
+                price: Number(document.getElementById('v-cena').value),
+                image: document.getElementById('v-obrazek').value,
+                is_active: document.getElementById('v-aktivni').checked
+            };
+
+            if (upravovany) {
+                vyrobek.id = upravovany.id;
+                this.db.update('products', vyrobek);
+            } else {
+                this.db.add('products', vyrobek);
+            }
+            this.showAdminProducts(null);
+        });
     }
 }
